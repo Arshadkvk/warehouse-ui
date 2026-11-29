@@ -41,8 +41,8 @@ export async function unloadPallet(
   return response.data
 }
 
-export async function getShuttle(signal?: AbortSignal): Promise<Shuttle> {
-  const response = await api.get<Shuttle>('/api/warehouse/shuttle/', { signal })
+export async function getShuttles(signal?: AbortSignal): Promise<Shuttle[]> {
+  const response = await api.get<Shuttle[]>('/api/warehouse/shuttles/', { signal })
 
   return response.data
 }

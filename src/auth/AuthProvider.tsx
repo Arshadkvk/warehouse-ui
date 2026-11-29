@@ -32,9 +32,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
           }
         }
       } catch {
-        if (!cancelled) {
-          logout()
-        }
+        // Keep stored tokens after a temporary connection failure.
       } finally {
         if (!cancelled) {
           setLoading(false)

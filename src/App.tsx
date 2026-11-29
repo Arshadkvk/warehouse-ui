@@ -2,6 +2,7 @@ import { Navigate, Route, Routes } from 'react-router-dom'
 
 import ProtectedRoute from './auth/ProtectedRoute'
 import AppLayout from './components/AppLayout'
+import DashboardPage from './pages/DashboardPage'
 import LoginPage from './pages/LoginPage'
 import ShuttlePage from './pages/ShuttlePage'
 import UsersPage from './pages/UsersPage'
@@ -16,6 +17,9 @@ export default function App() {
         <Route element={<AppLayout />}>
           <Route path="/warehouse" element={<WarehousePage />} />
           <Route path="/shuttle" element={<ShuttlePage />} />
+          <Route element={<ProtectedRoute allowedRoles={['ADMIN', 'AUDITOR']} />}>
+            <Route path="/dashboard" element={<DashboardPage />} />
+          </Route>
           <Route element={<ProtectedRoute allowedRoles={['ADMIN']} />}>
             <Route path="/users" element={<UsersPage />} />
           </Route>

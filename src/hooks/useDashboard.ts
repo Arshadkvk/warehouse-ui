@@ -1,11 +1,11 @@
 import { useQuery } from '@tanstack/react-query'
 
-import { getShuttle } from '../api/warehouse'
+import { getDashboard } from '../api/dashboard'
 
-export function useShuttle() {
+export function useDashboard() {
   return useQuery({
-    queryKey: ['shuttle'],
-    queryFn: ({ signal }) => getShuttle(signal),
+    queryKey: ['dashboard'],
+    queryFn: ({ signal }) => getDashboard(signal),
     refetchInterval: 3000,
     refetchIntervalInBackground: false,
     refetchOnWindowFocus: true,
