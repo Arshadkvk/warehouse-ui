@@ -1,26 +1,19 @@
-import { Box, Button, Card, Chip, Stack, Typography } from '@mui/material'
-
-import { useAuth } from '../auth/useAuth'
+import { Box, Card, Typography } from '@mui/material'
 
 export default function WarehousePage() {
-  const { user, logout } = useAuth()
-
   return (
-    <Box sx={{ p: 3 }}>
+    <Box>
+      <Typography variant="h4" sx={{ fontWeight: 700 }}>
+        Warehouse overview
+      </Typography>
+      <Typography color="text.secondary" sx={{ mt: 1, mb: 3 }}>
+        Monitor and manage warehouse storage locations.
+      </Typography>
       <Card variant="outlined" sx={{ p: 3 }}>
-        <Stack spacing={2}>
-          <Typography variant="h5">Warehouse Management</Typography>
-          <Typography>Welcome, {user?.username}</Typography>
-          <Box>
-            <Chip label={user?.role} color="primary" />
-          </Box>
-          <Typography color="text.secondary">
-            You have successfully logged in.
-          </Typography>
-          <Button variant="outlined" onClick={logout}>
-            Logout
-          </Button>
-        </Stack>
+        <Typography variant="h6">Storage map</Typography>
+        <Typography color="text.secondary">
+          Warehouse grid will be displayed here.
+        </Typography>
       </Card>
     </Box>
   )
