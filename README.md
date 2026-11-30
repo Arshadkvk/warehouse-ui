@@ -1,75 +1,45 @@
-# React + TypeScript + Vite
+# Warehouse UI
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+React and TypeScript frontend for managing warehouse inventory and tracking occupancy and shuttle status. Admins manage users and inventory, auditors review analytics, and technicians perform pallet movements. See [Design](DESIGN.md) and [AI usage](AI_USAGE.md).
 
-Currently, two official plugins are available:
+## Repositories and hosted URLs
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+| Component | Repository | Hosted URL |
+| --- | --- | --- |
+| Frontend | [warehouse-ui](https://github.com/Arshadkvk/warehouse-ui) | Pending confirmation of the Vercel deployment URL |
+| API | [warehouse-api](https://github.com/Arshadkvk/warehouse-api) | Pending confirmation of the Render deployment URL |
 
-## React Compiler
+## Demo access
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Contact the project author for the hosted Admin, Auditor, and Technician demo credentials.
 
-## Expanding the ESLint configuration
+The Render API runs on the free tier. The first login or API request may take longer while the service starts.
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## Local setup
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+Start the Django API using the [backend setup instructions](https://github.com/Arshadkvk/warehouse-api). In the frontend root, create `.env` with `VITE_API_BASE_URL=http://127.0.0.1:8000`. Use the API origin without an `/api` suffix.
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+```cmd
+npm ci
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+Open `http://localhost:5173`. Run `npm run build` to build the production bundle in `dist/`. Set `VITE_API_BASE_URL` to the hosted API origin for the Vercel build. The Vercel rewrite directs frontend routes to `index.html` so direct navigation works.
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+## Browser tests
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+Run against a dedicated demo database because the suite creates users and performs stock operations. Run `npx playwright install chromium` once, then start the frontend and API. In the CMD window that will run the tests, set the six variables to match the accounts created by `seed_demo`.
 
+```cmd
+set "EVAL_ADMIN_USERNAME=your_admin_username"
+set "EVAL_ADMIN_PASSWORD=your_admin_password"
+set "EVAL_AUDITOR_USERNAME=your_auditor_username"
+set "EVAL_AUDITOR_PASSWORD=your_auditor_password"
+set "EVAL_TECHNICIAN_USERNAME=your_technician_username"
+set "EVAL_TECHNICIAN_PASSWORD=your_technician_password"
+npm test
 ```
+
+Playwright defaults to `http://localhost:5173`. Set `UI_BASE_URL` to test a different frontend and `API_BASE_URL` to override the direct API check's default of `http://127.0.0.1:8000`. The JSON report is written to `test-results/results.json` by default.
+
+The supplied Playwright run recorded **1 passed and 20 failed** out of 21 tests. The unauthenticated redirect passed. The other tests stopped because the evaluation account environment variables were missing. A passing authenticated run remains unverified.
