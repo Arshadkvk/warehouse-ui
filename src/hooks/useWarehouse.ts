@@ -6,7 +6,8 @@ export function useWarehouse() {
   return useQuery({
     queryKey: ['warehouse'],
     queryFn: ({ signal }) => getWarehouse(signal),
-    refetchInterval: false,
+    refetchInterval: 3000,
+    refetchIntervalInBackground: true,
     refetchOnWindowFocus: false,
     refetchOnReconnect: false,
   })

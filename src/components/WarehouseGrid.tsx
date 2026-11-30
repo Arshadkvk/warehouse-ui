@@ -185,6 +185,13 @@ export default function WarehouseGrid({
                   aria-pressed={isSelected}
 
                   data-testid={`cell-${code}`}
+                  data-status={
+                    location.is_transfer_point
+                      ? 'transfer'
+                      : location.is_occupied
+                        ? 'occupied'
+                        : 'free'
+                  }
 
                   sx={{
                     width: '100%',
